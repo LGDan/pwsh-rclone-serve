@@ -1,0 +1,19 @@
+#!/usr/bin/pwsh
+
+# CGI script to print "Hello, World!"
+
+Write-Output "Content-Type: text/html"
+Write-Output ""
+
+Write-Output "<html>"
+Write-Output "<body>"
+Write-Output "<h1>Hello, World!</h1>"
+Write-Output "<p>This is a test of the CGI script.</p>"
+Write-Output "<p>The time is $(Get-Date).</p>"
+Write-Output "<p>The process ID is $((Get-Process -Id $PID).Id).</p>"
+Write-Output "<p>The process name is $((Get-Process -Id $PID).Name).</p>"
+Write-Output "<p>The process path is $((Get-Process -Id $PID).Path).</p>"
+Write-Output "<p>The process command line is $((Get-Process -Id $PID).CommandLine).</p>"
+Write-Output "<p>The process start time is $((Get-Process -Id $PID).StartTime).</p>"
+Write-Output "</body>"
+Write-Output "</html>"

@@ -1,0 +1,45 @@
+#!/usr/bin/pwsh
+
+# CGI script to generate a CSV on the fly
+
+Write-Output "Content-Type: text/csv; charset=utf-8"
+Write-Output ""
+
+$FakeFirstNames = "John", "Jane", "Jim", "Jill", "Jack", "Jill", "Jim", "Jane", "John", "Jack"
+$FakeLastNames = "Doe", "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez"
+$FakeEmails = "john.doe@example.com", "jane.smith@example.com", "jim.johnson@example.com", "jill.williams@example.com", "jack.brown@example.com", "jill.jones@example.com", "jim.garcia@example.com", "jane.miller@example.com", "john.davis@example.com", "jack.rodriguez@example.com"
+$FakePhoneNumbers = "123-456-7890", "098-765-4321", "111-222-3333", "444-555-6666", "777-888-9999", "111-222-3333", "444-555-6666", "777-888-9999", "111-222-3333", "444-555-6666"
+$FakeAddresses = "123 Main St", "456 Elm St", "789 Oak St", "101 Pine St", "111 Maple St", "121 Birch St", "131 Cedar St", "141 Spruce St", "151 Pine St", "161 Oak St"
+$FakeCities = "Anytown", "Othertown", "Smalltown", "Bigtown", "Middletown", "Villagetown", "Hamlettown", "Suburbia", "Exurbia", "Outsideria"
+$FakeStates = "CA", "NY", "TX", "FL", "IL", "OH", "MI", "PA", "NJ", "VA"
+$FakeZipCodes = "12345", "67890", "11111", "22222", "33333", "44444", "55555", "66666", "77777", "88888"
+
+
+# Generate a CSV with a load of fake users
+function Generate-FakeUser() {
+    $FirstName = $FakeFirstNames | Get-Random
+    $LastName = $FakeLastNames | Get-Random
+    $Email = $FakeEmails | Get-Random
+    $PhoneNumber = $FakePhoneNumbers | Get-Random
+    $Address = $FakeAddresses | Get-Random
+    $City = $FakeCities | Get-Random
+    $State = $FakeStates | Get-Random
+    $ZipCode = $FakeZipCodes | Get-Random
+    
+    return @{
+        FirstName = $FirstName
+        LastName = $LastName
+        Email = $Email
+        PhoneNumber = $PhoneNumber
+        Address = $Address
+        City = $City
+        State = $State
+        ZipCode = $ZipCode
+    }
+}
+
+# Generate a CSV with a load of fake users
+1..100
+| ForEach-Object { Generate-FakeUser }
+| ConvertTo-Csv 
+| Write-Output

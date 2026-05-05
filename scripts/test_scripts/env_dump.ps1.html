@@ -1,0 +1,21 @@
+#!/usr/bin/pwsh
+
+# CGI script to print the environment variables
+
+Write-Output "Content-Type: text/html"
+Write-Output ""
+
+Write-Output "<html>"
+Write-Output "<head>"
+Write-Output "<title>Environment Variables</title>"
+Write-Output "<style>"
+Write-Output "table { border-collapse: collapse; width: 100%; }"
+Write-Output "th, td { border: 1px solid black; padding: 8px; text-align: left; }"
+Write-Output "th { background-color: #f2f2f2; }"
+Write-Output "</style>"
+Write-Output "</head>"
+Write-Output "<body>"
+Write-Output "<h1>Environment Variables</h1>"
+Write-Output (Get-ChildItem Env: | Select-Object Name, Value | ConvertTo-Html -Fragment | Write-Output)
+Write-Output "</body>"
+Write-Output "</html>"

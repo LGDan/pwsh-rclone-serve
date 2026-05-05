@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "2022:2022"
+    volumes:
+      - ./scripts:/var/www/html/scripts:ro
+    environment:
+      - PSModulePath=/usr/share/powershell/Modules
+      - RCLONE_VFS_CACHE_MODE=off
+      - RCLONE_USER=admin
+      - RCLONE_PASS=password

@@ -1,0 +1,9 @@
+#!/usr/bin/pwsh
+
+# CGI script to print a directory listing as a CSV
+
+Write-Output "Content-Type: text/csv; charset=utf-8"
+Write-Output "Content-Disposition: attachment; filename=directory.csv"
+Write-Output ""
+
+Get-ChildItem | ConvertTo-Csv | Write-Output
